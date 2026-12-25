@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { InfoModal, type InfoModalType } from './components/InfoModal'
@@ -6,6 +6,12 @@ import { SITE_META, getUtilityBySlug } from './data/utilities'
 import { useSpaRoute } from './lib/router'
 import { HomePage } from './pages/HomePage'
 import { UtilityPage } from './pages/UtilityPage'
+
+const PdfToVoiceWorkspace = lazy(() =>
+  import('./components/pdf-to-voice/PdfToVoiceWorkspace').then((mod) => ({
+    default: mod.PdfToVoiceWorkspace,
+  })),
+)
 
 export function App() {
   const { route, navigate } = useSpaRoute()
@@ -31,7 +37,23 @@ export function App() {
       />
 
       <main className="app-main">
-        {activeUtility ? (
+        {activeUtility?.slug === 'pdf-to-voice' ? (
+          <Suspense
+            fallback={
+              <div className="container workspace" aria-live="polite">
+                <p className="results-panel__placeholder">
+                  Loading PDF to Voice workspace…
+                </p>
+              </div>
+            }
+          >
+            <PdfToVoiceWorkspace
+              key={activeUtility.slug}
+              utility={activeUtility}
+              onNavigate={navigate}
+            />
+          </Suspense>
+        ) : activeUtility ? (
           <UtilityPage
             key={activeUtility.slug}
             utility={activeUtility}
