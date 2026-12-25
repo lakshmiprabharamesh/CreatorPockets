@@ -13,6 +13,22 @@ const PdfToVoiceWorkspace = lazy(() =>
   })),
 )
 
+const TranscriptionWorkspace = lazy(() =>
+  import('./components/transcription/TranscriptionWorkspace').then((mod) => ({
+    default: mod.TranscriptionWorkspace,
+  })),
+)
+
+function isTranscriptionSlug(
+  slug: string,
+): slug is 'video-to-text' | 'audio-to-text' | 'audio-to-subtitles' {
+  return (
+    slug === 'video-to-text' ||
+    slug === 'audio-to-text' ||
+    slug === 'audio-to-subtitles'
+  )
+}
+
 export function App() {
   const { route, navigate } = useSpaRoute()
   const [modalType, setModalType] = useState<InfoModalType>(null)
@@ -50,6 +66,23 @@ export function App() {
             <PdfToVoiceWorkspace
               key={activeUtility.slug}
               utility={activeUtility}
+              onNavigate={navigate}
+            />
+          </Suspense>
+        ) : activeUtility && isTranscriptionSlug(activeUtility.slug) ? (
+          <Suspense
+            fallback={
+              <div className="container workspace" aria-live="polite">
+                <p className="results-panel__placeholder">
+                  Loading {activeUtility.title} workspace…
+                </p>
+              </div>
+            }
+          >
+            <TranscriptionWorkspace
+              key={activeUtility.slug}
+              utility={activeUtility}
+              mode={activeUtility.slug}
               onNavigate={navigate}
             />
           </Suspense>
