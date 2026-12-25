@@ -1,0 +1,88 @@
+/* Shared design tokens for CreatorPockets */
+:root {
+  /* Surfaces */
+  --color-cream: #fff9f5;
+  --color-cream-tile: #f9efe5;
+  --color-surface: #ffffff;
+  --color-lavender-tint: #fcf6ff;
+  --color-lavender-pill: #f1e3ff;
+  --color-lavender-pill-hover: #e7d1fd;
+
+  /* Ink / Text (deep plum instead of stark black) */
+  --color-plum: #3e1e48;
+  --color-plum-soft: #5c3c66;
+  --color-plum-muted: #6e5378;
+  --color-plum-subtle: #826a8b;
+  --color-ink-line: #462350;
+
+  /* Brand & Saturated Cheerful Accents */
+  --color-purple: #9b4ae6;
+  --color-purple-bright: #b466f7;
+  --color-purple-deep: #8133d1;
+  --color-purple-line: #c99ef2;
+  --color-purple-dashed: #b670f2;
+  --color-purple-border: #9a55e3;
+
+  --color-pink: #ff82b5;
+  --color-pink-blob: #ffadd4;
+  --color-pink-bright: #ff7ab2;
+  --color-coral: #f85a6a;
+
+  --color-yellow: #ffd000;
+  --color-yellow-warm: #ffcb1f;
+  --color-peach-pocket: #fff0d6;
+  --color-peach-shade: #ffe4b5;
+
+  --color-orange: #ff9114;
+  --color-aqua: #6ee2d8;
+  --color-aqua-soft: #85e8df;
+  --color-aqua-deep: #1cb5aa;
+  --color-lilac-tile: #eebef9;
+
+  /* Borders */
+  --color-border-soft: #e2d4e8;
+  --color-border-divider: #eae0ee;
+
+  /* Typography */
+  --font-display: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1120px;
+  --page-pad-x: clamp(20px, 5vw, 56px);
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-panel: 18px;
+  --radius-dropzone: 28px;
+  --radius-modal: 24px;
+
+  /* Soft, airy shadows (no neo-brutalist hard shadows) */
+  --shadow-primary-btn: 0 10px 24px -10px rgba(139, 59, 219, 0.52);
+  --shadow-primary-btn-hover: 0 14px 28px -10px rgba(129, 51, 209, 0.6);
+  --shadow-search: 0 8px 26px -18px rgba(102, 45, 145, 0.25);
+  --shadow-modal: 0 28px 64px -24px rgba(62, 30, 72, 0.24);
+
+  /* Checkerboard tile sizing */
+  --checker-header-size: 30px;
+  --checker-footer-size: 56px;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 280ms;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --checker-header-size: 24px;
+    --checker-footer-size: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --checker-header-size: 20px;
+    --checker-footer-size: 36px;
+  }
+}
