@@ -16,6 +16,7 @@ export function UtilityPage({ utility, onNavigate }: UtilityPageProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [textValue, setTextValue] = useState('')
   const [showNotice, setShowNotice] = useState(false)
+  const isComingSoon = utility.slug === 'pdf-to-quiz'
 
   const handleBackClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
@@ -41,7 +42,7 @@ export function UtilityPage({ utility, onNavigate }: UtilityPageProps) {
 
           <span className="status-pill">
             <span className="status-pill__dot" aria-hidden="true" />
-            <span>Processing coming soon</span>
+            <span>{isComingSoon ? 'Coming soon' : 'Processing coming soon'}</span>
           </span>
         </div>
 
@@ -75,6 +76,7 @@ export function UtilityPage({ utility, onNavigate }: UtilityPageProps) {
           <button
             type="button"
             className="btn-primary workspace-action__btn"
+            disabled={isComingSoon}
             onClick={() => setShowNotice(true)}
           >
             <svg
@@ -93,7 +95,7 @@ export function UtilityPage({ utility, onNavigate }: UtilityPageProps) {
             <span>{utility.actionLabel}</span>
           </button>
 
-          {showNotice && (
+          {(showNotice || isComingSoon) && (
             <div className="coming-soon-notice" role="status" aria-live="polite">
               {utility.processingNote}
             </div>

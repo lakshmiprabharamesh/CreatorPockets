@@ -91,13 +91,13 @@ export const UTILITIES: UtilityConfig[] = [
     defaultInputMode: 'file',
     dropzoneLabel: 'Drop your PDF here',
     dropzoneHint:
-      'Processing is coming soon. Supported PDF limits and question formats will be announced at launch — files stay in your browser.',
+      'Coming soon. PDF quiz generation is not available yet — files stay in your browser and are not uploaded.',
     actionLabel: 'Create Quiz',
     resultsTitle: 'Your Quiz',
-    resultsPlaceholder: 'Your generated quiz questions will appear here...',
+    resultsPlaceholder: 'Your generated quiz questions will appear here when this feature launches...',
     downloadFilename: 'pdf-quiz.txt',
     processingNote:
-      'Coming soon — PDF quiz generation is not implemented yet. No files are uploaded and no questions are generated.',
+      'Coming soon — PDF to Quiz is not available yet. No files are uploaded and no AI model is downloaded.',
   },
   {
     slug: 'screenshot-to-tasks',

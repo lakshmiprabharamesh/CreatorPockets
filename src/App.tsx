@@ -19,6 +19,8 @@ const TranscriptionWorkspace = lazy(() =>
   })),
 )
 
+// PDF to Quiz workspace is intentionally not mounted while the feature is marked Coming Soon.
+
 function isTranscriptionSlug(
   slug: string,
 ): slug is 'video-to-text' | 'audio-to-text' | 'audio-to-subtitles' {
