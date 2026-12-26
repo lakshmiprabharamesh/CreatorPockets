@@ -25,6 +25,12 @@ const ScreenshotToTasksWorkspace = lazy(() =>
   })),
 )
 
+const VoiceToNotesWorkspace = lazy(() =>
+  import('./components/voice-to-notes/VoiceToNotesWorkspace').then((mod) => ({
+    default: mod.VoiceToNotesWorkspace,
+  })),
+)
+
 // PDF to Quiz workspace is intentionally not mounted while the feature is marked Coming Soon.
 
 function isTranscriptionSlug(
@@ -105,6 +111,22 @@ export function App() {
             }
           >
             <ScreenshotToTasksWorkspace
+              key={activeUtility.slug}
+              utility={activeUtility}
+              onNavigate={navigate}
+            />
+          </Suspense>
+        ) : activeUtility?.slug === 'voice-to-notes' ? (
+          <Suspense
+            fallback={
+              <div className="container workspace" aria-live="polite">
+                <p className="results-panel__placeholder">
+                  Loading Voice to Notes workspace...
+                </p>
+              </div>
+            }
+          >
+            <VoiceToNotesWorkspace
               key={activeUtility.slug}
               utility={activeUtility}
               onNavigate={navigate}

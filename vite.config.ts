@@ -10,5 +10,7 @@ export default defineConfig({
   worker: {
     format: 'es',
   },
+  // Avoid a first-use dev server reload when an inference worker starts.
+  optimizeDeps: { include: ['@huggingface/transformers'] },
   plugins: [react()],
 })
