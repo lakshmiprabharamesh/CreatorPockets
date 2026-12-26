@@ -104,20 +104,21 @@ export const UTILITIES: UtilityConfig[] = [
     title: 'Screenshot to Tasks',
     eyebrow: 'SCREENSHOT TO TASKS',
     shortDescription: 'Turn screenshots into action items',
-    workspaceDescription: 'Extract clear, actionable checklists right from your screenshots.',
+    workspaceDescription:
+      'Turn a screenshot into an editable checklist using local OCR and clear, rule-based task extraction.',
     categories: ['images', 'text'],
     keywords: ['image', 'photo', 'ocr', 'todo', 'checklist', 'action items', 'capture'],
     inputModes: ['file'],
     defaultInputMode: 'file',
     dropzoneLabel: 'Drop your screenshot here',
     dropzoneHint:
-      'Processing is coming soon. Supported image formats and size limits will be announced at launch — files stay in your browser.',
+      'Supports PNG, JPG, JPEG, and WebP up to 15 MB and 25 megapixels. Drop, browse, or paste with Ctrl+V / ⌘V — your image stays on this device.',
     actionLabel: 'Extract Tasks',
     resultsTitle: 'Your Action Items',
     resultsPlaceholder: 'Your extracted tasks and checklist will appear here...',
     downloadFilename: 'screenshot-tasks.txt',
     processingNote:
-      'Coming soon — screenshot task extraction is not implemented yet. No images are uploaded and no tasks are generated.',
+      'Image validation, Tesseract.js English OCR, task extraction, and exports run locally in your browser. On first use, the OCR engine and language data (a few MB) download from a CDN and are cached; your image is never uploaded.',
   },
   {
     slug: 'voice-to-notes',

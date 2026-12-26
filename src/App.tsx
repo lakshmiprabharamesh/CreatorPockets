@@ -19,6 +19,12 @@ const TranscriptionWorkspace = lazy(() =>
   })),
 )
 
+const ScreenshotToTasksWorkspace = lazy(() =>
+  import('./components/screenshot-to-tasks/ScreenshotToTasksWorkspace').then((mod) => ({
+    default: mod.ScreenshotToTasksWorkspace,
+  })),
+)
+
 // PDF to Quiz workspace is intentionally not mounted while the feature is marked Coming Soon.
 
 function isTranscriptionSlug(
@@ -85,6 +91,22 @@ export function App() {
               key={activeUtility.slug}
               utility={activeUtility}
               mode={activeUtility.slug}
+              onNavigate={navigate}
+            />
+          </Suspense>
+        ) : activeUtility?.slug === 'screenshot-to-tasks' ? (
+          <Suspense
+            fallback={
+              <div className="container workspace" aria-live="polite">
+                <p className="results-panel__placeholder">
+                  Loading Screenshot to Tasks workspace…
+                </p>
+              </div>
+            }
+          >
+            <ScreenshotToTasksWorkspace
+              key={activeUtility.slug}
+              utility={activeUtility}
               onNavigate={navigate}
             />
           </Suspense>
